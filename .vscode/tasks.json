@@ -1,0 +1,61 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build: godot csharp",
+      "type": "shell",
+      "command": "dotnet build BridgeShooter.csproj -v:minimal",
+      "group": "build",
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "run: godot editor",
+      "type": "shell",
+      "command": "$godot = Get-ChildItem \"$env:LOCALAPPDATA\\Godot\\Editors\\Godot_v4.6.3-stable_mono_win64\" -Filter 'Godot*.exe' -Recurse | Select-Object -First 1; & \"$($godot.FullName)\" --path .",
+      "problemMatcher": []
+    },
+    {
+      "label": "run: level01 headless smoke",
+      "type": "shell",
+      "command": "$godot = Get-ChildItem \"$env:LOCALAPPDATA\\Godot\\Editors\\Godot_v4.6.3-stable_mono_win64\" -Filter 'Godot*.exe' -Recurse | Select-Object -First 1; & \"$($godot.FullName)\" --headless --path . --scene res://scenes/Level01.tscn --quit-after 2",
+      "dependsOn": "build: godot csharp",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: verify blender",
+      "type": "shell",
+      "command": "$blender = Get-ChildItem \"$env:LOCALAPPDATA\\Blender\" -Filter blender.exe -Recurse | Select-Object -First 1; & \"$($blender.FullName)\" --background --python-expr \"import bpy; print('bpy-ok', bpy.app.version_string)\"",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: audit readiness",
+      "type": "shell",
+      "command": ".\\tools\\Test-AssetReadiness.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: download open placeholders",
+      "type": "shell",
+      "command": ".\\tools\\Download-OpenPlaceholderAssets.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: convert mixamo fbx to glb",
+      "type": "shell",
+      "command": "Write-Output 'Run manually with paths, for example:'; Write-Output '.\\tools\\Convert-MixamoFbxToGltf.ps1 -InputFbx art\\vendor\\mixamo\\Hero\\Hero.fbx -OutputGlb art\\game\\characters\\hero.glb'",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: convert mixamo batch",
+      "type": "shell",
+      "command": ".\\tools\\Convert-MixamoBatch.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "assets: list recent downloads",
+      "type": "shell",
+      "command": "Get-ChildItem \"$env:USERPROFILE\\Downloads\" -File | Where-Object { $_.Extension -in '.fbx','.zip' } | Sort-Object LastWriteTime -Descending | Select-Object -First 20 Name,Length,LastWriteTime",
+      "problemMatcher": []
+    }
+  ]
+}

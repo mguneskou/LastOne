@@ -1,0 +1,11 @@
+.godot/
+.mono/
+.import/
+bin/
+obj/
+Builds/
+*.tmp
+*.user
+*.suo
+*.csproj.user
+*.DotSettings.user

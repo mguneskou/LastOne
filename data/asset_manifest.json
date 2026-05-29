@@ -1,0 +1,89 @@
+{
+  "finalArtTargets": [
+    {
+      "id": "hero",
+      "label": "Hero character",
+      "path": "art/game/characters/hero.glb",
+      "source": "Mixamo FBX converted through Blender",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "enemy_walker",
+      "label": "Walker enemy character",
+      "path": "art/game/characters/enemy_walker.glb",
+      "source": "Mixamo FBX converted through Blender",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "enemy_shooter",
+      "label": "Shooter enemy character",
+      "path": "art/game/characters/enemy_shooter.glb",
+      "source": "Mixamo FBX converted through Blender",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "pistol",
+      "label": "Pistol weapon",
+      "path": "art/game/weapons/pistol.glb",
+      "source": "Free PBR glTF weapon asset",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "smg",
+      "label": "SMG weapon",
+      "path": "art/game/weapons/smg.glb",
+      "source": "Free PBR glTF weapon asset",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "rifle",
+      "label": "Rifle weapon",
+      "path": "art/game/weapons/rifle.glb",
+      "source": "Free PBR glTF weapon asset",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "shotgun",
+      "label": "Shotgun weapon",
+      "path": "art/game/weapons/shotgun.glb",
+      "source": "Free PBR glTF weapon asset",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "minigun",
+      "label": "Minigun weapon",
+      "path": "art/game/weapons/minigun.glb",
+      "source": "Free PBR glTF weapon asset",
+      "requiredForFinalArt": true
+    },
+    {
+      "id": "bridge_environment",
+      "label": "Realistic bridge/environment kit",
+      "path": "art/game/environment/bridge_kit.glb",
+      "source": "Megascans/CC0 realistic modular environment assets",
+      "requiredForFinalArt": true
+    }
+  ],
+  "currentFallbacks": [
+    {
+      "id": "cesium_man",
+      "label": "Animated humanoid placeholder",
+      "path": "art/vendor/khronos/CesiumMan/CesiumMan.glb"
+    },
+    {
+      "id": "threejs_soldier",
+      "label": "Animated soldier placeholder",
+      "path": "art/vendor/threejs/Soldier/Soldier.glb"
+    },
+    {
+      "id": "damaged_helmet",
+      "label": "PBR prop placeholder",
+      "path": "art/vendor/khronos/DamagedHelmet/DamagedHelmet.glb"
+    },
+    {
+      "id": "venice_sunset_hdri",
+      "label": "HDRI sky placeholder",
+      "path": "art/vendor/polyhaven/hdris/venice_sunset_1k.hdr"
+    }
+  ]
+}
